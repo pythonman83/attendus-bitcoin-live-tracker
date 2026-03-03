@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<!-- dir signifie direction du texte (direction).
+
+ltr signifie Left To Right → de gauche vers la droite.
+
+👉 Cela indique au navigateur que le texte de la page s’affiche dans le sens occidental classique, comme en :
+
+Français
+
+Anglais
+
+Espagnol
+
+Allemand -->
+<html lang="fr" data-bs-theme="dark" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MODE 83 — Guide interactif complet du Bitcoin Live Tracker. Explications détaillées de chaque section.">
+    <meta name="keywords" content="Bitcoin Tracker, Guide interactif, Explications, Crypto, Finance, MODE 83">
+    <meta name="author" content="MODE 83 - Jean-Claude Lugo">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0B1120">
+    <meta property="og:title" content="📘 MODE 83 — Guide interactif du Bitcoin Tracker">
+    <meta property="og:description" content="MODE 83 — Guide interactif complet du Bitcoin Live Tracker. Explications détaillées de chaque section.">
+    <meta property="og:image" content="https://example.com/og-image.jpg">
+    <meta property="og:url" content="https://example.com/bitcoin-tracker">
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Raleway:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- rel="shortcut icon" est obsolète (héritage Internet Explorer).
+
+    type="image/x-icon" est utilisé pour les fichiers .ico, pas pour les .png.
+
+    Les navigateurs modernes (Chrome, Edge, Firefox, Safari) utilisent simplement rel="icon". -->
+    <!-- <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon"> -->
+
+
+    <!-- Favicon standard -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+
+    <!-- Favicon haute résolution -->
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+
+
+    <title> MODE 83 — Guide interactif du Bitcoin Tracker</title>
+
+    <style>
+        /* ═══════════════════════════════════════════════════════
+           VARIABLES GLOBALES — PALETTE PREMIUM
+        ═══════════════════════════════════════════════════════ */
+        :root {
+            --gold: #d4a537;
+            --gold-light: #f0c75e;
+            --gold-bright: #ffd966;
+            --gold-deep: #b8860b;
+            --gold-muted: #a68b3c;
+            --noir: #06080f;
+            --noir-1: #0a0e1a;
+            --noir-2: #0e1225;
+            --noir-3: #141a32;
+            --text-primary: #f0ece4;
+            --text-secondary: #b0a899;
+            --text-muted: #7a7570;
+            --green: #00d68f;
+            --green-glow: rgba(0, 214, 143, 0.15);
+            --red: #ff5c5c;
+            --red-glow: rgba(255, 92, 92, 0.15);
+            --blue: #5b8cff;
+            --purple: #a78bfa;
+            --orange: #f59e0b;
+            --cyan: #22d3ee;
+            --btc-orange: #f7931a;
+            --glass: rgba(14, 18, 37, 0.75);
+            --glass-border: rgba(212, 165, 55, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-gold: 0 0 40px rgba(212, 165, 55, 0.12);
+            --radius: 18px;
+            --radius-lg: 24px;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           RESET & BASE
+        ═══════════════════════════════════════════════════════ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: var(--noir);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 50% at 20% 20%, rgba(212,165,55,0.025) 0%, transparent 100%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(91,140,255,0.02) 0%, transparent 100%),
+                radial-gradient(ellipse 50% 50% at 50% 0%, rgba(247,147,26,0.015) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        ::selection { background: rgba(212,165,55,0.25); color: var(--gold-bright); }
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--noir-2); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--gold-muted), var(--gold)); border-radius: 10px; }
+
+        h1, h2, h3, h4, h5 { font-family: 'Cinzel', serif; }
+
+        /* ═══════════════════════════════════════════════════════
+           ANIMATIONS
+        ═══════════════════════════════════════════════════════ */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(212,165,55,0.1), 0 0 60px rgba(212,165,55,0.05); }
+            50% { box-shadow: 0 0 30px rgba(212,165,55,0.2), 0 0 80px rgba(212,165,55,0.08); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes borderGlow {
+            0%, 100% { border-color: rgba(212,165,55,0.08); }
+            50% { border-color: rgba(247,147,26,0.25); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink {
+            0%, 100% { border-right-color: var(--gold); }
+            50% { border-right-color: transparent; }
+        }
+        @keyframes rotateIcon {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes progressFill {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           NAVBAR
+        ═══════════════════════════════════════════════════════ */
+        .navbar-guide {
+            background: linear-gradient(135deg, rgba(10,14,26,0.97), rgba(20,26,50,0.95));
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(212,165,55,0.08);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+        .navbar-guide::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 5%, rgba(247,147,26,0.3) 30%, var(--gold) 50%, rgba(247,147,26,0.3) 70%, transparent 95%);
+        }
+        .navbar-guide.scrolled { box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+        .brand-wrap { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+        .brand-icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, #e8860b, #f7931a, #ffd566);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.2rem; color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: 0 0 20px rgba(247,147,26,0.3);
+            transition: var(--transition);
+        }
+        .brand-icon:hover { transform: scale(1.1) rotate(-8deg); }
+        .brand-text {
+            font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.1rem;
+            color: var(--text-primary); line-height: 1.15;
+        }
+        .brand-text small {
+            font-family: 'Raleway', sans-serif; font-weight: 500; font-size: 0.6rem;
+            color: var(--gold-muted); letter-spacing: 0.08em; text-transform: uppercase; display: block;
+        }
+
+        /* Progress bar in navbar */
+        .nav-progress {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.75rem; color: var(--text-muted);
+        }
+        .progress-bar-mini {
+            width: 120px; height: 4px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 10px; overflow: hidden;
+        }
+        .progress-bar-mini .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--btc-orange), var(--gold));
+            border-radius: 10px;
+            transition: width 0.4s var(--ease);
+        }
+        .section-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700; font-size: 0.7rem;
+            color: var(--gold);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           HERO SECTION
+        ═══════════════════════════════════════════════════════ */
+        .hero-guide {
+            position: relative; padding: 5rem 0 3rem; overflow: hidden;
+            text-align: center;
+        }
+        .hero-guide::before {
+            content: '';
+            position: absolute;
+            top: -30%; left: 50%; transform: translateX(-50%);
+            width: 900px; height: 900px;
+            background: radial-gradient(circle, rgba(247,147,26,0.06) 0%, rgba(212,165,55,0.02) 40%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(247,147,26,0.08); border: 1px solid rgba(247,147,26,0.15);
+            border-radius: 999px; padding: 0.4rem 1.2rem;
+            font-size: 0.8rem; font-weight: 600; color: var(--btc-orange);
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.6s var(--ease) both;
+        }
+        .hero-badge i { animation: rotateIcon 4s linear infinite; }
+        .hero-title {
+            font-family: 'Cinzel', serif; font-weight: 900;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--gold-light) 50%, var(--btc-orange) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeUp 0.6s var(--ease) 0.1s both;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem; color: var(--text-secondary);
+            max-width: 700px; margin: 0 auto 2rem;
+            animation: fadeUp 0.6s var(--ease) 0.2s both;
+        }
+        .hero-stats-row {
+            display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+            margin-bottom: 2rem;
+            animation: fadeUp 0.6s var(--ease) 0.3s both;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem; font-weight: 800; color: var(--gold-light);
+        }
+        .hero-stat-label {
+            font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 0.1em; font-weight: 700;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           NAVIGATION INTERNE (TABLE DES MATIÈRES)
+        ═══════════════════════════════════════════════════════ */
+        .toc-section { margin-bottom: 3rem; }
+        .toc-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .toc-card {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none; color: inherit;
+            position: relative; overflow: hidden;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .toc-card:hover {
+            border-color: rgba(247,147,26,0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+            color: inherit;
+        }
+        .toc-card::after {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            opacity: 0; transition: var(--transition);
+        }
+        .toc-card:hover::after { opacity: 1; }
+        .toc-card:nth-child(1)::after { background: var(--btc-orange); }
+        .toc-card:nth-child(2)::after { background: var(--green); }
+        .toc-card:nth-child(3)::after { background: var(--blue); }
+        .toc-card:nth-child(4)::after { background: var(--purple); }
+        .toc-card:nth-child(5)::after { background: var(--gold); }
+        .toc-card:nth-child(6)::after { background: var(--cyan); }
+        .toc-card:nth-child(7)::after { background: var(--red); }
+        .toc-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.4rem; font-weight: 800;
+            min-width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 14px; flex-shrink: 0;
+        }
+        .toc-card:nth-child(1) .toc-number { background: rgba(247,147,26,0.1); color: var(--btc-orange); }
+        .toc-card:nth-child(2) .toc-number { background: rgba(0,214,143,0.1); color: var(--green); }
+        .toc-card:nth-child(3) .toc-number { background: rgba(91,140,255,0.1); color: var(--blue); }
+        .toc-card:nth-child(4) .toc-number { background: rgba(167,139,250,0.1); color: var(--purple); }
+        .toc-card:nth-child(5) .toc-number { background: rgba(212,165,55,0.1); color: var(--gold); }
+        .toc-card:nth-child(6) .toc-number { background: rgba(34,211,238,0.1); color: var(--cyan); }
+        .toc-card:nth-child(7) .toc-number { background: rgba(255,92,92,0.1); color: var(--red); }
+        .toc-info h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.15rem; }
+        .toc-info p { font-size: 1.1rem; color: var(--text-muted); margin: 0; }
+        .toc-arrow { margin-left: auto; color: var(--text-muted); transition: var(--transition); }
+        .toc-card:hover .toc-arrow { color: var(--gold); transform: translateX(4px); }
+
+        /* ═══════════════════════════════════════════════════════
+           SECTION EXPLICATIONS
+        ═══════════════════════════════════════════════════════ */
+        .explanation-section {
+            margin-bottom: 4rem; padding-top: 2rem;
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+        }
+        .explanation-section.visible {
+            opacity: 1; transform: translateY(0);
+        }
+
+        .section-header {
+            display: flex; align-items: center; gap: 1rem;
+            margin-bottom: 2rem; padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(212,165,55,0.08);
+        }
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem; font-weight: 900;
+            width: 64px; height: 64px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 18px; flex-shrink: 0;
+        }
+        .section-header-text h2 {
+            font-size: 1.6rem; font-weight: 800; margin-bottom: 0.2rem;
+        }
+        .section-header-text .section-tag {
+            font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.1em; color: var(--text-muted);
+        }
+
+        /* Color themes for sections */
+        .theme-orange .section-number { background: rgba(247,147,26,0.12); color: var(--btc-orange); }
+        .theme-green .section-number { background: rgba(0,214,143,0.12); color: var(--green); }
+        .theme-blue .section-number { background: rgba(91,140,255,0.12); color: var(--blue); }
+        .theme-purple .section-number { background: rgba(167,139,250,0.12); color: var(--purple); }
+        .theme-gold .section-number { background: rgba(212,165,55,0.12); color: var(--gold); }
+        .theme-cyan .section-number { background: rgba(34,211,238,0.12); color: var(--cyan); }
+        .theme-red .section-number { background: rgba(255,92,92,0.12); color: var(--red); }
+
+        /* Explanation cards */
+        .explain-card {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+        }
+        .explain-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+        }
+        .theme-orange .explain-card::before { background: linear-gradient(90deg, transparent, var(--btc-orange), transparent); }
+        .theme-green .explain-card::before { background: linear-gradient(90deg, transparent, var(--green), transparent); }
+        .theme-blue .explain-card::before { background: linear-gradient(90deg, transparent, var(--blue), transparent); }
+        .theme-purple .explain-card::before { background: linear-gradient(90deg, transparent, var(--purple), transparent); }
+        .theme-gold .explain-card::before { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+        .theme-cyan .explain-card::before { background: linear-gradient(90deg, transparent, var(--cyan), transparent); }
+        .theme-red .explain-card::before { background: linear-gradient(90deg, transparent, var(--red), transparent); }
+
+        .explain-content { padding: 2rem; }
+        .explain-content p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 1.3rem; }
+        .explain-content p:last-child { margin-bottom: 0; }
+
+        /* Mini preview mockup */
+        .preview-mockup {
+            background: linear-gradient(145deg, rgba(10,14,26,0.95), rgba(20,26,50,0.85));
+            border: 1px solid rgba(212,165,55,0.06);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .preview-mockup::before {
+            content: 'APERÇU';
+            position: absolute; top: 8px; right: 12px;
+            font-size: 0.6rem; font-weight: 800; letter-spacing: 0.15em;
+            color: var(--text-muted); opacity: 0.5;
+        }
+
+        /* Interactive feature tags */
+        .feature-tags {
+            display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0;
+        }
+        .feature-tag {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            padding: 0.35rem 0.85rem; border-radius: 999px;
+            font-size: 1.1rem; font-weight: 600;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        .feature-tag:hover {
+            background: rgba(247,147,26,0.08);
+            border-color: rgba(247,147,26,0.15);
+            color: var(--btc-orange);
+        }
+        .feature-tag i { font-size: 0.85rem; }
+
+        /* Tech stack badges */
+        .tech-badge {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            padding: 0.3rem 0.75rem; border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem; font-weight: 600;
+        }
+        .tech-html { background: rgba(227,76,38,0.1); color: #e34c26; border: 1px solid rgba(227,76,38,0.2); }
+        .tech-css { background: rgba(38,77,228,0.1); color: #264de4; border: 1px solid rgba(38,77,228,0.2); }
+        .tech-js { background: rgba(247,223,30,0.1); color: #f7df1e; border: 1px solid rgba(247,223,30,0.2); }
+        .tech-bs { background: rgba(121,82,179,0.1); color: #7952b3; border: 1px solid rgba(121,82,179,0.2); }
+        .tech-api { background: rgba(0,214,143,0.1); color: var(--green); border: 1px solid rgba(0,214,143,0.2); }
+        .tech-chartjs { background: rgba(255,99,132,0.1); color: #ff6384; border: 1px solid rgba(255,99,132,0.2); }
+
+        /* Detail items */
+        .detail-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem; margin: 1.25rem 0;
+        }
+        .detail-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 14px;
+            padding: 1.15rem;
+            transition: var(--transition);
+        }
+        .detail-item:hover {
+            border-color: rgba(212,165,55,0.12);
+            transform: translateY(-2px);
+        }
+        .detail-item .detail-icon {
+            font-size: 1.5rem; margin-bottom: 0.5rem;
+        }
+        .detail-item h5 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 0.3rem;
+        }
+        .detail-item p {
+            font-size: 0.95rem; color: var(--text-muted); margin: 0; line-height: 1.5;
+        }
+
+        /* Code blocks */
+        .code-block {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(212,165,55,0.06);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            margin: 1rem 0;
+            position: relative;
+        }
+        .code-block::before {
+            content: attr(data-lang);
+            position: absolute; top: 8px; right: 12px;
+            font-size: 0.95rem; font-weight: 700;
+            color: var(--text-muted); opacity: 0.6;
+            text-transform: uppercase; letter-spacing: 0.1em;
+        }
+        .code-block .keyword { color: var(--purple); }
+        .code-block .string { color: var(--green); }
+        .code-block .comment { color: var(--text-muted); font-style: italic; }
+        .code-block .function { color: var(--blue); }
+        .code-block .var-name { color: var(--btc-orange); }
+
+        /* Interactive accordion */
+        .faq-accordion { margin: 1.5rem 0; }
+        .faq-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 14px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item.active { border-color: rgba(212,165,55,0.12); }
+        .faq-question {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1rem 1.25rem;
+            cursor: pointer; user-select: none;
+            font-weight: 600; font-size: 1rem;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        .faq-question:hover { color: var(--gold-light); }
+        .faq-question i {
+            transition: transform 0.3s var(--ease);
+            color: var(--gold-muted);
+        }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.4s var(--ease), padding 0.4s var(--ease);
+            padding: 0 1.25rem;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 1.25rem 1.25rem;
+        }
+        .faq-answer p { font-size: 1rem; color: var(--text-secondary); }
+
+        /* Interactive demo area */
+        .demo-area {
+            background: linear-gradient(145deg, rgba(14,18,37,0.9), rgba(10,14,26,0.95));
+            border: 1px solid rgba(247,147,26,0.1);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        .demo-area::before {
+            content: '⚡ DÉMO INTERACTIVE';
+            position: absolute; top: -10px; left: 20px;
+            background: var(--noir-2);
+            padding: 0 0.75rem;
+            font-size: 0.65rem; font-weight: 800;
+            letter-spacing: 0.15em;
+            color: var(--btc-orange);
+        }
+
+        /* Highlight callout */
+        .callout {
+            display: flex; gap: 1rem;
+            padding: 1.15rem 1.25rem;
+            border-radius: 14px;
+            margin: 1.25rem 0;
+            font-size: 0.88rem;
+        }
+        .callout-info {
+            background: rgba(91,140,255,0.06);
+            border: 1px solid rgba(91,140,255,0.12);
+            color: var(--text-secondary);
+        }
+        .callout-info .callout-icon { color: var(--blue); }
+        .callout-warning {
+            background: rgba(245,158,11,0.06);
+            border: 1px solid rgba(245,158,11,0.12);
+            color: var(--text-secondary);
+        }
+        .callout-warning .callout-icon { color: var(--orange); }
+        .callout-success {
+            background: rgba(0,214,143,0.06);
+            border: 1px solid rgba(0,214,143,0.12);
+            color: var(--text-secondary);
+        }
+        .callout-success .callout-icon { color: var(--green); }
+        .callout-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+        /* ═══════════════════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════════════════ */
+        .footer-guide {
+            background: linear-gradient(160deg, #04060b 0%, #080c16 40%, #0e1225 100%);
+            padding: 2rem 0 1rem;
+            position: relative; margin-top: 3rem;
+        }
+        .footer-guide::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--btc-orange), var(--gold), var(--btc-orange), transparent);
+        }
+        .footer-inner {
+            text-align: center; font-size: 1.1rem; color: var(--text-muted);
+        }
+        .footer-inner a { color: var(--gold); text-decoration: none; }
+        .footer-inner a:hover { color: var(--gold-light); }
+
+        /* ═══════════════════════════════════════════════════════
+           BACK TO TOP
+        ═══════════════════════════════════════════════════════ */
+        .back-to-top {
+            position: fixed; bottom: 2rem; right: 2rem;
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--gold-deep), var(--btc-orange));
+            border: none; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 1.2rem;
+            cursor: pointer; z-index: 999;
+            opacity: 0; transform: translateY(20px);
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(247,147,26,0.3);
+        }
+        .back-to-top.visible { opacity: 1; transform: translateY(0); }
+        .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(247,147,26,0.4); }
+
+        /* ═══════════════════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════════════════ */
+        @media (max-width: 767.98px) {
+            .hero-title { font-size: 1.8rem; }
+            .hero-stats-row { gap: 1rem; }
+            .hero-stat-value { font-size: 1.4rem; }
+            .section-number { width: 48px; height: 48px; font-size: 1.3rem; border-radius: 14px; }
+            .section-header-text h2 { font-size: 1.2rem; }
+            .toc-grid { grid-template-columns: 1fr; }
+            .detail-grid { grid-template-columns: 1fr; }
+            .explain-content { padding: 1.25rem; }
+            .demo-area { padding: 1.25rem; }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           PRINT
+        ═══════════════════════════════════════════════════════ */
+        @media print {
+            body { background: #fff !important; color: #222 !important; }
+            body::before, .back-to-top, .navbar-guide { display: none !important; }
+            .explain-card, .detail-item, .callout, .preview-mockup, .demo-area {
+                background: #f8f8f5 !important; border: 1px solid #ddd !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════ NAVBAR ═══════════ -->
+    <nav class="navbar navbar-guide navbar-dark fixed-top" id="mainNav" aria-label="Navigation principale">
+        <div class="container-fluid px-3 px-lg-4 d-flex justify-content-between align-items-center">
+            <a class="brand-wrap" href="#" aria-label="Accueil MODE 83 - Guide interactif BTC Tracker">
+    
+                <!-- Icône image à la place de l’émoji -->
+                <div class="brand-icon">
+                    <img 
+                        src="images/favicon.png" 
+                        alt="Logo MODE 83 Bitcoin Live Tracker"
+                        width="48" 
+                        height="48"
+                        loading="lazy"
+                    >
+                </div>
+
+                <!-- Texte marque -->
+                <div class="brand-text">
+                    MODE 83
+                    <small>Guide interactif — BTC Tracker</small>
+                </div>
+
+            </a>    
+            <div class="d-flex align-items-center gap-3">
+                <div class="nav-progress d-none d-md-flex">
+                    <span class="section-counter" id="sectionCounter">0/7</span>
+                    <div class="progress-bar-mini">
+                        <div class="fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <span class="badge" style="background: rgba(0,214,143,0.08); color: var(--green); font-size: 0.7rem; font-weight: 700; border: 1px solid rgba(0,214,143,0.2); border-radius: 999px; padding: 0.3em 0.7em;">
+                    <i class="bi bi-book me-1"></i>GUIDE
+                </span>
+            </div>
+        </div>
+    </nav>
+    <div style="height: 62px" aria-hidden="true"></div>
+
+    <main id="main-content" role="main">
+        <div class="container py-3">
+
+            <!-- ═══════════ HERO ═══════════ -->
+            <section class="hero-guide">
+                <div class="hero-badge" style="font-size: 1.05rem;"><i class="bi bi-lightning-fill"></i> Documentation interactive</div>
+                <h1 class="hero-title">Comprendre les attendus<br>du Bitcoin Live Tracker</h1>
+                <p class="hero-subtitle" style="font-size: 1.15rem;">
+                    Découvrez en détail chaque composant de l'application <br> <strong style="color: var(--gold)">MODE 83 — Bitcoin Live Tracker EUR</strong>. <br>
+                    Ce guide interactif explique le rôle, le fonctionnement et les technologies de chaque section qu'elle contient et que vous devrez mettre en place en autonomie.
+                </p>
+                <div class="hero-stats-row">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">7</div>
+                        <div class="hero-stat-label">Sections</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">4</div>
+                        <div class="hero-stat-label">Technologies</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">2</div>
+                        <div class="hero-stat-label">APIs Gratuites</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">∞</div>
+                        <div class="hero-stat-label">Temps réel</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem;">
+                    <span class="tech-badge tech-html"><i class="bi bi-filetype-html"></i> HTML5</span>
+                    <span class="tech-badge tech-css"><i class="bi bi-filetype-css"></i> CSS3</span>
+                    <span class="tech-badge tech-js"><i class="bi bi-filetype-js"></i> JavaScript</span>
+                    <span class="tech-badge tech-bs"><i class="bi bi-bootstrap"></i> Bootstrap 5.3</span>
+                    <span class="tech-badge tech-api"><i class="bi bi-cloud"></i> APIs REST</span>
+                    <span class="tech-badge tech-chartjs"><i class="bi bi-graph-up"></i> Chart.js</span>
+                </div>
+            </section>
+
+            <!-- ═══════════ TABLE DES MATIÈRES ═══════════ -->
+            <section class="toc-section">
+                <div class="toc-grid">
+                    <a class="toc-card" href="#section-1">
+                        <div class="toc-number">01</div>
+                        <div class="toc-info">
+                            <h4>Barre de Navigation</h4>
+                            <p style="font-size: 1rem;">Logo, statut LIVE, horloge et source API</p>
+                        </div>
+                        <div class="toc-arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                    <a class="toc-card" href="#section-2">
+                        <div class="toc-number">02</div>
+                        <div class="toc-info">
+                            <h4>Prix Principal & Variations</h4>
+                            <p style="font-size: 1rem;">Cours en temps réel et badges de variation</p>
+                        </div>
+                        <div class="toc-arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                    <a class="toc-card" href="#section-3">
+                        <div class="toc-number">03</div>
+                        <div class="toc-info">
+                            <h4>Cartes Statistiques</h4>
+                            <p style="font-size: 1rem;">Market cap, volume, ATH et supply</p>
+                        </div>
+                        <div class="toc-arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                    <a class="toc-card" href="#section-4">
+                        <div class="toc-number">04</div>
+                        <div class="toc-info">
+                            <h4>Graphique Interactif</h4>
+                            <p style="font-size: 1rem;">Chart.js avec 6 timeframes dynamiques</p>
+                        </div>
+                        <div class="toc-arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                    <a class="toc-card" href="#section-5">
+                        <div class="toc-number">05</div>
+                        <div class="toc-info">
+                            <h4>Convertisseur BTC ↔ EUR</h4>
+                            <p style="font-size: 1rem;">Conversion bidirectionnelle en temps réel</p>
+                        </div>
+                        <div class="toc-arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                    <a class="toc-card" href="#section-6">
+                        <div class="toc-number">06</div>
+                        <div class="toc-info">
+                            <h4>Système d'Alertes</h4>
+                            <p style="font-size: 1rem;">Notifications de prix personnalisables</p>
+                        </div>
+                        <div class="toc-arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                    <a class="toc-card" href="#section-7">
+                        <div class="toc-number">07</div>
+                        <div class="toc-info">
+                            <h4>Informations Bitcoin</h4>
+                            <p style="font-size: 1rem;">Halving, âge du réseau et dominance</p>
+                        </div>
+                        <div class="toc-arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 SECTION 1 — BARRE DE NAVIGATION
+            ═══════════════════════════════════════════════════════════ -->
+            <section class="explanation-section theme-orange" id="section-1">
+                <div class="section-header">
+                    <div class="section-number">01</div>
+                    <div class="section-header-text">
+                        <h2>Barre de navigation fixe</h2>
+                        <span class="section-tag" style="font-size: 1rem;"><i class="bi bi-tag me-1"></i>HTML5 &lt;nav&gt; · Bootstrap Navbar · CSS Glassmorphism</span>
+                    </div>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-content">
+                        <p style="font-size: 1.2rem;">
+                            La <strong style="color: var(--gold)">barre de navigation</strong> est l'élément persistant en haut de l'écran.
+                            Construite avec la classe <code>navbar</code> de Bootstrap 5.3 et enrichie de styles CSS personnalisés,
+                            elle reste toujours visible grâce à la propriété <code>position: fixed</code> combinée à la classe <code>fixed-top</code>.
+                        </p>
+
+                        <div class="preview-mockup">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #e8860b, #f7931a); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; font-size: 0.9rem;">₿</div>
+                                    <div><strong style="font-size: 0.85rem;">MODE 83</strong><br><span style="font-size: 0.55rem; color: var(--gold-muted);">BITCOIN TRACKER</span></div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <span style="font-size: 0.6rem; color: var(--text-muted); background: rgba(255,255,255,0.04); padding: 0.15rem 0.4rem; border-radius: 4px;">API: Binance</span>
+                                    <span style="display: inline-flex; align-items: center; gap: 0.3rem; background: rgba(0,214,143,0.08); border: 1px solid rgba(0,214,143,0.2); border-radius: 999px; padding: 0.15rem 0.5rem; font-size: 0.65rem; color: var(--green);">
+                                        <span style="width: 6px; height: 6px; background: var(--green); border-radius: 50%; display: inline-block;"></span> LIVE
+                                    </span>
+                                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted);" id="demoClock">--:--:--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <div class="detail-icon">₿</div>
+                                <h5>Logo & Branding</h5>
+                                <p>Icône Bitcoin avec dégradé orange emblématique (<code>#e8860b → #f7931a</code>). L'animation <code>scale + rotate</code> au survol renforce l'interactivité.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">🟢</div>
+                                <h5>Indicateur LIVE</h5>
+                                <p>Badge dynamique qui change d'état : <span style="color: var(--green);">LIVE</span> (vert), <span style="color: var(--orange);">CHARGEMENT</span> (orange), <span style="color: var(--red);">ERREUR</span> (rouge). L'animation <code>pulse</code> fait clignoter le point.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">🕐</div>
+                                <h5>Horloge Temps Réel</h5>
+                                <p>Mise à jour chaque seconde via <code>setTimeout</code> récursif et <code>toLocaleTimeString('fr-FR')</code> pour le format français HH:MM:SS.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">🌐</div>
+                                <h5>Source API</h5>
+                                <p>Affiche dynamiquement quelle API fournit les données : « Binance » ou « CoinGecko » selon le fallback utilisé.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-accordion">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span><i class="bi bi-code-slash me-2"></i>Comment fonctionne l'effet glassmorphism ?</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>L'effet verre dépoli est obtenu grâce à <code>backdrop-filter: blur(24px)</code> combiné avec un fond semi-transparent <code>rgba(10,14,26,0.95)</code>. <br> La bordure inférieure utilise un dégradé lumineux subtil pour créer un effet de séparation élégant. <br> La propriété <code>-webkit-backdrop-filter</code> est ajoutée pour la compatibilité Safari.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span><i class="bi bi-arrow-down-up me-2"></i>Que se passe-t-il au défilement ?</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Un écouteur <code>scroll</code> optimisé avec <code>requestAnimationFrame</code> ajoute la classe <code>.scrolled</code> quand <code>window.scrollY > 30px</code>, ce qui déclenche une ombre portée plus prononcée (<code>box-shadow: 0 12px 40px</code>). L'option <code>{ passive: true }</code> améliore les performances de défilement.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="feature-tags">
+                            <span class="feature-tag"><i class="bi bi-pin-angle"></i> Position Fixed</span>
+                            <span class="feature-tag"><i class="bi bi-droplet-half"></i> Glassmorphism</span>
+                            <span class="feature-tag"><i class="bi bi-arrow-repeat"></i> État dynamique</span>
+                            <span class="feature-tag"><i class="bi bi-clock-history"></i> Horloge live</span>
+                            <span class="feature-tag"><i class="bi bi-phone"></i> Responsive</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 SECTION 2 — PRIX PRINCIPAL
+            ═══════════════════════════════════════════════════════════ -->
+            <section class="explanation-section theme-green" id="section-2">
+                <div class="section-header">
+                    <div class="section-number">02</div>
+                    <div class="section-header-text">
+                        <h2>Prix Principal & Variations</h2>
+                        <span class="section-tag"><i class="bi bi-tag me-1"></i>API Binance/CoinGecko · Animations Flash · aria-live</span>
+                    </div>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-content">
+                        <p>
+                            C'est la <strong style="color: var(--green)">section héroïque</strong> de l'application. <br> Elle affiche le <strong>cours actuel du Bitcoin en euros</strong>,
+                            récupéré toutes les <strong>30 secondes</strong> depuis l'API Binance <br> (avec fallback CoinGecko). <br>
+                            Les animations de flash vert/rouge offrent un feedback visuel immédiat quand le prix monte ou descend.
+                        </p>
+
+                        <div class="preview-mockup">
+                            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #e8860b, #f7931a); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; font-size: 1.1rem;">₿</div>
+                                <div><strong style="font-size: 0.9rem;">Bitcoin</strong> <span style="color: var(--text-muted); font-size: 0.75rem;">BTC / EUR</span>
+                                    <div><span style="font-size: 0.6rem; background: rgba(247,147,26,0.12); color: var(--btc-orange); padding: 0.1em 0.4em; border-radius: 4px;">Rang #1</span></div>
+                                </div>
+                            </div>
+                            <div id="demoPrice" style="font-family: 'JetBrains Mono', monospace; font-size: 2.2rem; font-weight: 800; margin: 0.25rem 0; transition: color 0.3s;">85 432,51 €</div>
+                            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                                <span style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.75rem; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; background: var(--green-glow); color: var(--green); border: 1px solid rgba(0,214,143,0.2);">
+                                    <span style="font-family: 'Raleway'; font-size: 0.65rem; color: var(--text-muted);">24h</span> ▲ +2.34%
+                                </span>
+                                <span style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.75rem; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; background: var(--red-glow); color: var(--red); border: 1px solid rgba(255,92,92,0.2);">
+                                    <span style="font-family: 'Raleway'; font-size: 0.65rem; color: var(--text-muted);">7j</span> ▼ −1.12%
+                                </span>
+                                <span style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.75rem; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; background: var(--green-glow); color: var(--green); border: 1px solid rgba(0,214,143,0.2);">
+                                    <span style="font-family: 'Raleway'; font-size: 0.65rem; color: var(--text-muted);">30j</span> ▲ +8.75%
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="callout callout-info">
+                            <div class="callout-icon"><i class="bi bi-info-circle-fill"></i></div>
+                            <div>
+                                <strong style="font-size: 1.05rem;">Système de Fallback API :</strong><br>
+                                <p style="font-size: 0.95rem;"> L'application essaie d'abord <strong>Binance</strong> (timeout 8s). <br>
+                                Si cette API échoue, elle bascule automatiquement sur <strong>CoinGecko</strong> (timeout 12s). <br>
+                                Si les deux échouent, une bannière d'erreur rouge s'affiche avec un bouton « Réessayer ».
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <div class="detail-icon">⚡</div>
+                                <h5>Animation flash prix</h5>
+                                <p>Quand le prix augmente : fond vert clignotant (<code>price-flash-green</code>). Quand il baisse : fond rouge (<code>price-flash-red</code>). Durée : 0.6s avec <code>ease</code>.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">📊</div>
+                                <h5>Badges de Variation</h5>
+                                <p>Trois badges pour 24h, 7 jours et 30 jours. Classe <code>.up</code> (vert), <code>.down</code> (rouge) ou <code>.neutral</code> appliquée dynamiquement selon le signe.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">♿</div>
+                                <h5>Accessibilité (a11y)</h5>
+                                <p>L'attribut <code>aria-live="polite"</code> sur le prix permet aux lecteurs d'écran d'annoncer les changements sans interrompre l'utilisateur.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">🔄</div>
+                                <h5>Rafraîchissement Automatique</h5>
+                                <p>Appel via <code>setInterval(fetchPrice, 30000)</code> — le prix se met à jour toutes les 30 secondes sans recharger la page.</p>
+                            </div>
+                        </div>
+
+                        <div class="demo-area">
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">Cliquez sur les boutons pour simuler le changement de prix :</p>
+                            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                                <button onclick="simulatePrice('up')" style="background: var(--green-glow); border: 1px solid rgba(0,214,143,0.3); color: var(--green); border-radius: 12px; padding: 0.6rem 1.2rem; font-weight: 700; cursor: pointer; transition: all 0.2s;">▲ Hausse</button>
+                                <button onclick="simulatePrice('down')" style="background: var(--red-glow); border: 1px solid rgba(255,92,92,0.3); color: var(--red); border-radius: 12px; padding: 0.6rem 1.2rem; font-weight: 700; cursor: pointer; transition: all 0.2s;">▼ Baisse</button>
+                                <span id="demoResult" style="font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 700; transition: color 0.3s;"></span>
+                            </div>
+                        </div>
+
+                        <div class="feature-tags">
+                            <span class="feature-tag"><i class="bi bi-lightning"></i> Temps réel (30s)</span>
+                            <span class="feature-tag"><i class="bi bi-shield-check"></i> Double fallback API</span>
+                            <span class="feature-tag"><i class="bi bi-palette"></i> Flash vert/rouge</span>
+                            <span class="feature-tag"><i class="bi bi-universal-access"></i> aria-live</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 SECTION 3 — STATISTIQUES
+            ═══════════════════════════════════════════════════════════ -->
+            <section class="explanation-section theme-blue" id="section-3">
+                <div class="section-header">
+                    <div class="section-number">03</div>
+                    <div class="section-header-text">
+                        <h2>Cartes Statistiques du Marché</h2>
+                        <span class="section-tag"><i class="bi bi-tag me-1"></i>CSS Grid · CoinGecko API · Formatage Intl</span>
+                    </div>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-content">
+                        <p>
+                            Six <strong style="color: var(--blue)">cartes statistiques</strong> en grille présentent les métriques clés du marché Bitcoin.
+                            Chaque carte possède un style glassmorphism avec une bordure colorée unique au survol et une animation de soulèvement (<code>translateY(-2px)</code>).
+                        </p>
+
+                        <div class="preview-mockup">
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem;">
+                                <div style="background: rgba(14,18,37,0.7); border: 1px solid rgba(212,165,55,0.06); border-radius: 12px; padding: 0.75rem; text-align: left;">
+                                    <div style="font-size: 1.1rem;">📊</div>
+                                    <div style="font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Cap. marché</div>
+                                    <div style="font-family: 'JetBrains Mono'; font-size: 0.85rem; font-weight: 700;">1,68 T€</div>
+                                </div>
+                                <div style="background: rgba(14,18,37,0.7); border: 1px solid rgba(212,165,55,0.06); border-radius: 12px; padding: 0.75rem; text-align: left;">
+                                    <div style="font-size: 1.1rem;">💹</div>
+                                    <div style="font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Volume 24h</div>
+                                    <div style="font-family: 'JetBrains Mono'; font-size: 0.85rem; font-weight: 700;">28,4 Mds€</div>
+                                </div>
+                                <div style="background: rgba(14,18,37,0.7); border: 1px solid rgba(212,165,55,0.06); border-radius: 12px; padding: 0.75rem; text-align: left;">
+                                    <div style="font-size: 1.1rem;">🔺</div>
+                                    <div style="font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Plus haut 24h</div>
+                                    <div style="font-family: 'JetBrains Mono'; font-size: 0.85rem; font-weight: 700; color: var(--green);">86 120 €</div>
+                                </div>
+                                <div style="background: rgba(14,18,37,0.7); border: 1px solid rgba(212,165,55,0.06); border-radius: 12px; padding: 0.75rem; text-align: left;">
+                                    <div style="font-size: 1.1rem;">🔻</div>
+                                    <div style="font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Plus bas 24h</div>
+                                    <div style="font-family: 'JetBrains Mono'; font-size: 0.85rem; font-weight: 700; color: var(--red);">83 540 €</div>
+                                </div>
+                                <div style="background: rgba(14,18,37,0.7); border: 1px solid rgba(212,165,55,0.06); border-radius: 12px; padding: 0.75rem; text-align: left;">
+                                    <div style="font-size: 1.1rem;">🏔️</div>
+                                    <div style="font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">ATH (record)</div>
+                                    <div style="font-family: 'JetBrains Mono'; font-size: 0.85rem; font-weight: 700;">93 477 €</div>
+                                </div>
+                                <div style="background: rgba(14,18,37,0.7); border: 1px solid rgba(212,165,55,0.06); border-radius: 12px; padding: 0.75rem; text-align: left;">
+                                    <div style="font-size: 1.1rem;">🔄</div>
+                                    <div style="font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Supply circ.</div>
+                                    <div style="font-family: 'JetBrains Mono'; font-size: 0.85rem; font-weight: 700;">19,85 M</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <div class="detail-icon">📊</div>
+                                <h5>Capitalisation Boursière</h5>
+                                <p>Valeur totale = prix × supply circulante. <br> Formatée avec la fonction <code>fmtC()</code> qui convertit en T€ (trillions), Mds€ (milliards) ou M€ (millions).</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">💹</div>
+                                <h5>Volume d'Échange 24h</h5>
+                                <p>Total des BTC échangés en EUR sur les dernières 24 heures. <br> Indicateur clé de la liquidité du marché.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">🏔️</div>
+                                <h5>ATH (All-Time High)</h5>
+                                <p>Record historique du prix Bitcoin en euros, avec la date exacte affichée en sous-texte. <br> Données CoinGecko.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">🔄</div>
+                                <h5>Supply Circulante</h5>
+                                <p>Nombre de BTC actuellement en circulation, sur un maximum absolu de 21 millions. <br> Affiché avec barre de progression (facultatif).</p>
+                            </div>
+                        </div>
+
+                        <div class="callout callout-success">
+                            <div class="callout-icon"><i class="bi bi-check-circle-fill"></i></div>
+                            <div>
+                                <strong style="font-size: 1.05rem;">Mise en page responsive :</strong> <br>
+                                <p style="font-size: 0.95rem;"> La grille CSS utilise <code style="font-size: 0.95rem;">grid-template-columns: repeat(4, 1fr)</code> en desktop,
+                                passe à 3 colonnes sous 992px, puis 2 colonnes sous 768px grâce aux media queries Bootstrap.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature-tags">
+                            <span class="feature-tag"><i class="bi bi-grid-3x3-gap"></i> CSS Grid 4→3→2 colonnes</span>
+                            <span class="feature-tag"><i class="bi bi-cursor"></i> Hover animations</span>
+                            <span class="feature-tag"><i class="bi bi-translate"></i> Formatage Intl.NumberFormat</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 SECTION 4 — GRAPHIQUE
+            ═══════════════════════════════════════════════════════════ -->
+            <section class="explanation-section theme-purple" id="section-4">
+                <div class="section-header">
+                    <div class="section-number">04</div>
+                    <div class="section-header-text">
+                        <h2>Graphique interactif BTC/EUR</h2>
+                        <span class="section-tag"><i class="bi bi-tag me-1"></i>Chart.js 4.4 · Canvas API · Gradient Fill</span>
+                    </div>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-content">
+                        <p>
+                            Le <strong style="color: var(--purple)">graphique interactif</strong> est construit avec la bibliothèque <strong>Chart.js 4.4.1</strong>. <br>
+                            Il affiche l'évolution du prix BTC/EUR sous forme de courbe avec un remplissage en dégradé. <br>
+                            Six boutons de timeframe permettent de changer la période affichée : <code>1H</code>, <code>4H</code>, <code>24H</code>, <code>7J</code>, <code>30J</code>, <code>1A</code>.
+                        </p>
+
+                        <div class="preview-mockup">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <div style="display: flex; align-items: center; gap: 0.4rem;">
+                                    <i class="bi bi-graph-up-arrow" style="color: var(--btc-orange);"></i>
+                                    <strong style="font-size: 0.85rem;">Graphique BTC/EUR</strong>
+                                </div>
+                                <div style="display: flex; gap: 0.2rem; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 0.15rem;" id="demoTimeframes">
+                                    <button onclick="selectTF(this)" class="demo-tf" style="border: none; background: transparent; color: var(--text-muted); font-family: 'JetBrains Mono'; font-size: 0.65rem; padding: 0.25rem 0.5rem; border-radius: 6px; cursor: pointer;">1H</button>
+                                    <button onclick="selectTF(this)" class="demo-tf" style="border: none; background: transparent; color: var(--text-muted); font-family: 'JetBrains Mono'; font-size: 0.65rem; padding: 0.25rem 0.5rem; border-radius: 6px; cursor: pointer;">4H</button>
+                                    <button onclick="selectTF(this)" class="demo-tf" style="border: none; background: transparent; color: var(--text-muted); font-family: 'JetBrains Mono'; font-size: 0.65rem; padding: 0.25rem 0.5rem; border-radius: 6px; cursor: pointer;">24H</button>
+                                    <button onclick="selectTF(this)" class="demo-tf active-tf" style="border: none; background: rgba(247,147,26,0.12); color: var(--btc-orange); font-family: 'JetBrains Mono'; font-size: 0.65rem; padding: 0.25rem 0.5rem; border-radius: 6px; cursor: pointer;">7J</button>
+                                    <button onclick="selectTF(this)" class="demo-tf" style="border: none; background: transparent; color: var(--text-muted); font-family: 'JetBrains Mono'; font-size: 0.65rem; padding: 0.25rem 0.5rem; border-radius: 6px; cursor: pointer;">30J</button>
+                                    <button onclick="selectTF(this)" class="demo-tf" style="border: none; background: transparent; color: var(--text-muted); font-family: 'JetBrains Mono'; font-size: 0.65rem; padding: 0.25rem 0.5rem; border-radius: 6px; cursor: pointer;">1A</button>
+                                </div>
+                            </div>
+                            <div style="height: 120px; background: linear-gradient(to bottom, rgba(247,147,26,0.08) 0%, transparent 100%); border-radius: 8px; position: relative; overflow: hidden;">
+                                <svg viewBox="0 0 400 120" style="width: 100%; height: 100%;">
+                                    <defs>
+                                        <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="rgba(247,147,26,0.3)"/>
+                                            <stop offset="100%" stop-color="rgba(247,147,26,0)"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M0,100 Q50,80 100,70 T200,50 T300,40 T400,20" fill="none" stroke="#f7931a" stroke-width="2"/>
+                                    <path d="M0,100 Q50,80 100,70 T200,50 T300,40 T400,20 L400,120 L0,120 Z" fill="url(#chartGrad)"/>
+                                </svg>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.65rem; color: var(--text-muted);">
+                                <span>Source : Binance — 7 jours</span>
+                                <span>Min: 82 400 € | Max: 87 100 €</span>
+                            </div>
+                        </div>
+
+                        <div class="faq-accordion">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span><i class="bi bi-palette me-2"></i>Comment est créé le dégradé sous la courbe ?</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Un <code>CanvasGradient</code> est créé avec <code>ctx.createLinearGradient()</code> allant du haut (orange semi-transparent) vers le bas (transparent). <br> Cela donne l'impression que la couleur « s'évapore » vers le bas, créant un effet visuel premium sous la courbe.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span><i class="bi bi-clock-history me-2"></i>Quelles API fournissent les données historiques ?</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Pour les courtes périodes (1H, 4H, 24H) : <br> l'endpoint <code>/api/v3/klines</code> de <strong>Binance</strong> est utilisé avec des bougies de 1m, 5m ou 15m. <br> Pour les longues périodes (7J, 30J, 1A) : l'endpoint <code>/api/v3/coins/bitcoin/market_chart</code> de <strong>CoinGecko</strong> est utilisé. <br> Ce système hybride exploite les forces de chaque API.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span><i class="bi bi-arrow-repeat me-2"></i>Comment fonctionne le rafraîchissement du graphique ?</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Le graphique se rafraîchit automatiquement toutes les <strong>2 minutes</strong> (<code>setInterval 120000ms</code>). <br> Lors de la mise à jour, l'ancien graphique est détruit (<code>chartObj.destroy()</code>) et un nouveau est créé avec les données fraîches. <br> Un spinner de chargement est affiché pendant le fetch.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="feature-tags">
+                            <span class="feature-tag"><i class="bi bi-graph-up"></i> Chart.js 4.4.1</span>
+                            <span class="feature-tag"><i class="bi bi-bezier2"></i> Courbe tension: 0.35</span>
+                            <span class="feature-tag"><i class="bi bi-columns-gap"></i> 6 timeframes</span>
+                            <span class="feature-tag"><i class="bi bi-arrow-repeat"></i> Auto-refresh 2min</span>
+                            <span class="feature-tag"><i class="bi bi-cursor"></i> Tooltips interactifs</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 SECTION 5 — CONVERTISSEUR
+            ═══════════════════════════════════════════════════════════ -->
+            <section class="explanation-section theme-gold" id="section-5">
+                <div class="section-header">
+                    <div class="section-number">05</div>
+                    <div class="section-header-text">
+                        <h2>Convertisseur BTC ↔ EUR</h2>
+                        <span class="section-tag"><i class="bi bi-tag me-1"></i>Conversion bidirectionnelle · Event Input · CSS Grid</span>
+                    </div>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-content">
+                        <p>
+                            Le <strong style="color: var(--gold)">convertisseur</strong> permet de convertir instantanément entre Bitcoin et Euro. <br>
+                            Un bouton central permet d'<strong>inverser la direction</strong> de conversion (BTC→EUR ou EUR→BTC). <br>
+                            La conversion utilise le prix en temps réel stocké dans la variable globale <code>btcPrice</code>.
+                        </p>
+
+                        <div class="demo-area">
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">Testez le convertisseur en direct :</p>
+                            <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.75rem; align-items: end;">
+                                <div>
+                                    <div style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem;" id="demoLabelL">Bitcoin (BTC)</div>
+                                    <input type="number" id="demoConvIn" value="1" min="0" step="any"
+                                        style="background: rgba(255,255,255,0.04); border: 1px solid rgba(212,165,55,0.1); border-radius: 12px; color: var(--text-primary); padding: 0.7rem 0.85rem; font-family: 'JetBrains Mono'; font-size: 1rem; font-weight: 600; width: 100%;"
+                                        oninput="demoConvert()">
+                                </div>
+                                <div style="display: flex; align-items: end; justify-content: center;">
+                                    <button id="demoSwap" onclick="demoSwapConv()"
+                                        style="width: 40px; height: 40px; border-radius: 50%; background: rgba(247,147,26,0.1); border: 1px solid rgba(247,147,26,0.2); color: var(--btc-orange); font-size: 1rem; cursor: pointer; transition: all 0.3s; margin-bottom: 0.15rem;">
+                                        <i class="bi bi-arrow-left-right"></i>
+                                    </button>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem;" id="demoLabelR">Euro (EUR)</div>
+                                    <div id="demoConvOut" style="background: rgba(0,214,143,0.04); border: 1px solid rgba(0,214,143,0.1); border-radius: 12px; padding: 0.7rem 0.85rem; font-family: 'JetBrains Mono'; font-size: 1rem; font-weight: 600; min-height: 44px; display: flex; align-items: center;">85 432,51 €</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <div class="detail-icon">🔄</div>
+                                <h5>Bouton Swap</h5>
+                                <p>Au clic, l'animation CSS <code>rotate(180deg)</code> tourne le bouton. <br> La direction <code>convDir</code> bascule entre <code>'btc'</code> et <code>'eur'</code>, et les labels se mettent à jour.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">⌨️</div>
+                                <h5>Calcul en temps réel</h5>
+                                <p>L'événement <code>input</code> déclenche <code>updateConv()</code> à chaque frappe clavier. <br> Formule : <code>valeur × btcPrice</code> (BTC→EUR) <br> ou <code>valeur / btcPrice</code> (EUR→BTC).</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">🎨</div>
+                                <h5>Layout CSS Grid</h5>
+                                <p>Grille <code>1fr auto 1fr</code> qui passe en colonne unique sur mobile, avec le bouton swap centré et tourné à 90° via <code>transform: rotate(90deg)</code>.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-tags">
+                            <span class="feature-tag"><i class="bi bi-arrow-left-right"></i> Bidirectionnel</span>
+                            <span class="feature-tag"><i class="bi bi-keyboard"></i> Input en temps réel</span>
+                            <span class="feature-tag"><i class="bi bi-arrow-clockwise"></i> Animation Swap</span>
+                            <span class="feature-tag"><i class="bi bi-phone"></i> Responsive Grid</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 SECTION 6 — ALERTES
+            ═══════════════════════════════════════════════════════════ -->
+            <section class="explanation-section theme-cyan" id="section-6">
+                <div class="section-header">
+                    <div class="section-number">06</div>
+                    <div class="section-header-text">
+                        <h2>Système d'Alertes de Prix</h2>
+                        <span class="section-tag"><i class="bi bi-tag me-1"></i>Notifications Web · Toast Messages · Tableaux JS</span>
+                    </div>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-content">
+                        <p>
+                            Le <strong style="color: var(--cyan)">système d'alertes</strong> permet de définir des seuils de prix haut et bas. <br>
+                            Quand le prix Bitcoin franchit un seuil, l'utilisateur est notifié via un <strong>toast message</strong> dans l'interface
+                            et une <strong>notification navigateur</strong> (si autorisée). <br> Chaque alerte est stockée dans un tableau JavaScript <code>alerts[]</code>.
+                        </p>
+
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <div class="detail-icon">🔔</div>
+                                <h5>Définition d'alertes</h5>
+                                <p>Deux champs : <br> prix plancher et prix plafond. <br> La fonction <code>addAlert()</code> valide les entrées et pousse l'objet <br> <code>{type, price, done}</code> dans le tableau.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">🔍</div>
+                                <h5>Vérification automatique</h5>
+                                <p>À chaque fetch de prix, <code>checkAlerts(price)</code> compare le prix courant avec chaque seuil actif. <br> Une alerte ne se déclenche qu'<strong>une seule fois</strong> grâce au flag <code>done: true</code>.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">📢</div>
+                                <h5>Notifications navigateur</h5>
+                                <p>Utilise l'API <code>Notification</code> du navigateur. <br> La permission est demandée 5 secondes après le chargement de la page via <code>Notification.requestPermission()</code>.</p>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">🏷️</div>
+                                <h5>Tags d'Alertes actives</h5>
+                                <p>Les alertes actives s'affichent sous forme de badges supprimables. Chaque tag a un bouton « × » qui appelle <code>rmAlert(index)</code> pour retirer l'alerte du tableau.</p>
+                            </div>
+                        </div>
+
+                        <div class="callout callout-warning">
+                            <div class="callout-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                            <div>
+                                <strong style="font-size: 1.05rem;">Important :</strong> <br>
+                                <p style="font-size: 0.95rem;"> Les alertes sont stockées uniquement en mémoire JavaScript (variable <code>alerts[]</code>). <br>
+                                Elles sont perdues au rechargement de la page. <br> Pour une persistance, il faudrait utiliser <code>localStorage</code>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature-tags">
+                            <span class="feature-tag"><i class="bi bi-bell"></i> Alertes haut/bas</span>
+                            <span class="feature-tag"><i class="bi bi-window-desktop"></i> Notifications Web</span>
+                            <span class="feature-tag"><i class="bi bi-chat-square-text"></i> Toast messages</span>
+                            <span class="feature-tag"><i class="bi bi-x-circle"></i> Suppression unitaire</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 SECTION 7 — INFOS BITCOIN
+            ═══════════════════════════════════════════════════════════ -->
+            <section class="explanation-section theme-red" id="section-7">
+                <div class="section-header">
+                    <div class="section-number">07</div>
+                    <div class="section-header-text">
+                        <h2>Informations Complémentaires Bitcoin</h2>
+                        <span class="section-tag"><i class="bi bi-tag me-1"></i>Données statiques & dynamiques · Calculs JavaScript</span>
+                    </div>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-content">
+                        <p>
+                            Trois <strong style="color: var(--red)">cartes informatives</strong> présentent des données fondamentales sur le réseau <Bitcoin class="br"></Bitcoin>
+                            Elles combinent des données statiques (prochain halving) et dynamiques (âge calculé, dominance via API).
+                        </p>
+
+                        <div class="preview-mockup">
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem;">
+                                <div style="background: rgba(14,18,37,0.7); border: 1px solid rgba(212,165,55,0.06); border-radius: 12px; padding: 0.75rem; text-align: center;">
+                                    <div style="font-size: 1.3rem;">⛏️</div>
+                                    <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-primary);">Prochain Halving</div>
+                                    <div style="font-family: 'JetBrains Mono'; font-size: 0.9rem; font-weight: 700; color: var(--gold-light);">≈ Avril 2028</div>
+                                    <div style="font-size: 0.6rem; color: var(--text-muted);">Réduction des récompenses de minage</div>
+                                </div>
+                                <div style="background: rgba(14,18,37,0.7); border: 1px solid rgba(212,165,55,0.06); border-radius: 12px; padding: 0.75rem; text-align: center;">
+                                    <div style="font-size: 1.3rem;">📅</div>
+                                    <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-primary);">Âge du Bitcoin</div>
+                                    <div style="font-family: 'JetBrains Mono'; font-size: 0.9rem; font-weight: 700; color: var(--gold-light);" id="demoBtcAge">---</div>
+                                    <div style="font-size: 0.6rem; color: var(--text-muted);">Depuis le bloc genesis (03/01/2009)</div>
+                                </div>
+                                <div style="background: rgba(14,18,37,0.7); border: 1px solid rgba(212,165,55,0.06); border-radius: 12px; padding: 0.75rem; text-align: center;">
+                                    <div style="font-size: 1.3rem;">💎</div>
+                                    <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-primary);">Dominance BTC</div>
+                                    <div style="font-family: 'JetBrains Mono'; font-size: 0.9rem; font-weight: 700; color: var(--gold-light);">≈ 57%</div>
+                                    <div style="font-size: 0.6rem; color: var(--text-muted);">Part du marché crypto total</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-accordion">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span><i class="bi bi-calculator me-2"></i>Comment est calculé l'âge du Bitcoin ?</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>L'âge est calculé dynamiquement : <code>(Date.now() − Date('2009-01-03T18:15:05Z')) / (1000 × 60 × 60 × 24 × 365.25)</code>. <br> Le résultat est affiché avec une décimale. <br> La date correspond à la création du bloc genesis, le tout premier bloc Bitcoin miné par Satoshi Nakamoto.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span><i class="bi bi-gem me-2"></i>Qu'est-ce que le Halving ?</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Le <strong>Halving</strong> est un événement programmé dans le protocole Bitcoin qui divise par 2 la récompense des mineurs environ tous les 4 ans (210 000 blocs). <br> Le dernier a eu lieu en avril 2024, réduisant la récompense de 6.25 à 3.125 BTC par bloc. <br> Le prochain est estimé à avril 2028.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span><i class="bi bi-pie-chart me-2"></i>Qu'est-ce que la Dominance BTC ?</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>La <strong>dominance</strong> représente la part de la capitalisation boursière du Bitcoin par rapport à l'ensemble du marché crypto. <br> Si la dominance est de 57%, cela signifie que plus de la moitié de la valeur totale des cryptomonnaies est concentrée dans le Bitcoin. <br> Cette donnée provient de l'API CoinGecko (<code>/global</code>).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="feature-tags">
+                            <span class="feature-tag"><i class="bi bi-calendar-event"></i> Bloc genesis 2009</span>
+                            <span class="feature-tag"><i class="bi bi-scissors"></i> Halving ~4 ans</span>
+                            <span class="feature-tag"><i class="bi bi-pie-chart"></i> Dominance API</span>
+                            <span class="feature-tag"><i class="bi bi-grid"></i> Grid responsive 3→1</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="footer-guide" role="contentinfo">
+        <div class="container">
+            <div class="footer-inner">
+                <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">
+                    <strong style="color: var(--gold);">📘 MODE 83</strong> — Guide Interactif du Bitcoin Live Tracker
+                </p>
+                <p>Documentation complète des 7 sections de l'application</p>
+                <p style="margin-top: 0.75rem;">
+                    © <span id="footerYear">2026</span> MODE 83 — Développée avec ❤️ par Jean-Claude Lugo
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════ BACK TO TOP ═══════════ -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+    'use strict';
+
+    /* ═══════════════════════════════════════════════════════
+       INITIALISATION
+    ═══════════════════════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', function() {
+
+        /* — Année footer — */
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+        /* — Horloge démo — */
+        (function clock() {
+            var el = document.getElementById('demoClock');
+            if (el) el.textContent = new Date().toLocaleTimeString('fr-FR');
+            setTimeout(clock, 1000);
+        })();
+
+        /* — Âge Bitcoin démo — */
+        var age = (new Date() - new Date('2009-01-03T18:15:05Z')) / (1e3 * 60 * 60 * 24 * 365.25);
+        var ageEl = document.getElementById('demoBtcAge');
+        if (ageEl) ageEl.textContent = age.toFixed(1) + ' ans';
+
+        /* — Navbar scroll — */
+        var nav = document.getElementById('mainNav');
+        var scrollLock = false;
+        window.addEventListener('scroll', function() {
+            if (!scrollLock) {
+                scrollLock = true;
+                requestAnimationFrame(function() {
+                    nav.classList.toggle('scrolled', window.scrollY > 30);
+                    scrollLock = false;
+                });
+            }
+        }, { passive: true });
+
+        /* — Back to top — */
+        var btt = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            btt.classList.toggle('visible', window.scrollY > 400);
+        }, { passive: true });
+
+        /* — Intersection Observer pour animations — */
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    updateProgress();
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.explanation-section').forEach(function(section) {
+            observer.observe(section);
+        });
+
+        /* — FAQ Accordions — */
+        document.querySelectorAll('.faq-question').forEach(function(q) {
+            q.addEventListener('click', function() {
+                var item = this.parentElement;
+                var wasActive = item.classList.contains('active');
+                /* Fermer tous les items du même accordion */
+                item.parentElement.querySelectorAll('.faq-item').forEach(function(i) {
+                    i.classList.remove('active');
+                });
+                if (!wasActive) item.classList.add('active');
+            });
+        });
+
+        /* — Convertisseur démo init — */
+        demoConvert();
+    });
+
+    /* ═══════════════════════════════════════════════════════
+       PROGRESSION
+    ═══════════════════════════════════════════════════════ */
+    function updateProgress() {
+        var total = document.querySelectorAll('.explanation-section').length;
+        var visible = document.querySelectorAll('.explanation-section.visible').length;
+        var pct = Math.round((visible / total) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('sectionCounter').textContent = visible + '/' + total;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       DÉMO PRIX (SECTION 2)
+    ═══════════════════════════════════════════════════════ */
+    var demoPriceVal = 85432.51;
+
+    function simulatePrice(dir) {
+        var change = (Math.random() * 500 + 50);
+        if (dir === 'down') change = -change;
+        demoPriceVal += change;
+        var el = document.getElementById('demoPrice');
+        var result = document.getElementById('demoResult');
+        el.textContent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(demoPriceVal) + ' €';
+        el.style.background = dir === 'up' ? 'rgba(0,214,143,0.15)' : 'rgba(255,92,92,0.15)';
+        result.textContent = (change > 0 ? '+' : '') + new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(change) + ' €';
+        result.style.color = dir === 'up' ? 'var(--green)' : 'var(--red)';
+        setTimeout(function() { el.style.background = 'transparent'; }, 600);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       DÉMO TIMEFRAME (SECTION 4)
+    ═══════════════════════════════════════════════════════ */
+    function selectTF(btn) {
+        document.querySelectorAll('.demo-tf').forEach(function(b) {
+            b.style.background = 'transparent';
+            b.style.color = 'var(--text-muted)';
+            b.classList.remove('active-tf');
+        });
+        btn.style.background = 'rgba(247,147,26,0.12)';
+        btn.style.color = 'var(--btc-orange)';
+        btn.classList.add('active-tf');
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       DÉMO CONVERTISSEUR (SECTION 5)
+    ═══════════════════════════════════════════════════════ */
+    var demoConvDir = 'btc';
+    var demoRate = 85432.51;
+
+    function demoConvert() {
+        var v = parseFloat(document.getElementById('demoConvIn').value);
+        var out = document.getElementById('demoConvOut');
+        if (isNaN(v) || v < 0) { out.textContent = '---'; return; }
+        if (demoConvDir === 'btc') {
+            out.textContent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v * demoRate) + ' €';
+        } else {
+            out.textContent = (v / demoRate).toFixed(8) + ' BTC';
+        }
+    }
+
+    function demoSwapConv() {
+        var inp = document.getElementById('demoConvIn');
+        var btn = document.getElementById('demoSwap');
+        btn.style.transform = btn.style.transform === 'rotate(180deg)' ? 'rotate(0deg)' : 'rotate(180deg)';
+
+        if (demoConvDir === 'btc') {
+            demoConvDir = 'eur';
+            document.getElementById('demoLabelL').textContent = 'Euro (EUR)';
+            document.getElementById('demoLabelR').textContent = 'Bitcoin (BTC)';
+            inp.value = Math.round(demoRate);
+        } else {
+            demoConvDir = 'btc';
+            document.getElementById('demoLabelL').textContent = 'Bitcoin (BTC)';
+            document.getElementById('demoLabelR').textContent = 'Euro (EUR)';
+            inp.value = '1';
+        }
+        demoConvert();
+    }
+    </script>
+</body>
+</html>
